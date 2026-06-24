@@ -1,0 +1,19 @@
+CREATE TABLE ScanResultEntity (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    raw_value TEXT NOT NULL,
+    type TEXT NOT NULL,
+    scanned_at INTEGER NOT NULL
+);
+
+selectAll:
+SELECT * FROM ScanResultEntity ORDER BY scanned_at DESC;
+
+insert:
+INSERT INTO ScanResultEntity (raw_value, type, scanned_at)
+VALUES (?, ?, ?);
+
+deleteById:
+DELETE FROM ScanResultEntity WHERE id = ?;
+
+deleteAll:
+DELETE FROM ScanResultEntity;
